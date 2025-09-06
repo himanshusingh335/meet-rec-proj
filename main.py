@@ -4,12 +4,15 @@ import numpy as np
 import time
 import os
 import sys
+import whisper
 
-print(sd.query_devices())
+#install this conda install -c conda-forge ffmpeg
+
+print(sd.query_devices())  # Debug: see devices
 
 # Recording parameters
-samplerate = 44100
-channels = 1
+samplerate = 10000
+channels = 2   # change to 1 if device only supports mono
 blocksize = 1024
 
 # Ensure "recordings" folder exists
@@ -52,5 +55,17 @@ except KeyboardInterrupt:
 
     # Save to WAV
     sf.write(filename, audio_data, samplerate)
-
     print(f"✅ Saved recording as: {filename}")
+
+    # 🔹 Transcription step
+    print("🔍 Transcribing with Whisper (this may take a while)...")
+    model = whisper.load_model("base")  # you can use "small", "medium", "large"
+    result = model.transcribe(filename, fp16=False)
+
+
+    # Save transcript
+    transcript_file = os.path.join(recordings_dir, f"{title}.txt")
+    with open(transcript_file, "w", encoding="utf-8") as f:
+        f.write(result["text"])
+
+    print(f"✅ Transcription saved as: {transcript_file}")

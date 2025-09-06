@@ -1,0 +1,6 @@
+sounddevice
+soundfile
+numpy
+openai-whisper
+torch
+ffmpeg-python
