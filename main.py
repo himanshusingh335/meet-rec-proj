@@ -9,8 +9,8 @@ import whisper
 print(sd.query_devices())  # Debug: see devices
 
 # Recording parameters
-samplerate = 44100
-channels = 2
+samplerate = 16000
+channels = 1
 blocksize = 1024
 
 # Ensure "recordings" folder exists
